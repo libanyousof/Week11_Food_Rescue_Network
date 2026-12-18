@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
+import FoodListingList from "./components/FoodListingList.jsx";
 
 /*
  * App.jsx — header, stats and footer are done.
@@ -15,7 +16,7 @@ function App() {
 
   const totalPortions = listings.reduce(
     (runningTotal, listing) => runningTotal + listing.portions,
-    0
+    0,
   );
   const closingSoonCount = listings.filter(isListingClosingSoon).length;
 
@@ -50,15 +51,16 @@ function App() {
       </header>
 
       <div className="board-empty">
-        The board is empty. Build your components in{" "}
+        {/* The board is empty. Build your components in{" "}
         <strong>src/components/</strong>, then render the list here — see the
-        notes at the top of this file.
+        notes at the top of this file. */}
+        <FoodListingList />
       </div>
 
       <footer className="board-footer">
         Food Rescue Network is a classroom prototype. All providers, pickup
-        locations and listings on this board are fictional — please do not
-        turn up anywhere expecting soup.
+        locations and listings on this board are fictional — please do not turn
+        up anywhere expecting soup.
       </footer>
     </div>
   );

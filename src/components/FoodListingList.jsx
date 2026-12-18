@@ -1,3 +1,5 @@
+import { foodListings } from "../data/foodListings";
+import FoodListingCard from "./FoodListingCard";
 /*
  * FoodListingList — App hands it the whole array; it renders one card
  * per listing inside the .board-grid below.
@@ -12,7 +14,10 @@ function FoodListingList() {
   return (
     <div className="board-grid">
       <div className="board-empty">
-        FoodListingList is still showing its placeholder.
+        {/* FoodListingList is still showing its placeholder. */}
+        {foodListings.map((listing) => (
+          <FoodListingCard key={listing.id} listing={listing} />
+        ))}
       </div>
     </div>
   );
